@@ -1,6 +1,7 @@
-userspace-resource-manager (0.4.12-3~) UNRELEASED; urgency=medium
+userspace-resource-manager (0.5.1-3) UNRELEASED; urgency=medium
 
-  * WIP — update changelog before next release
+  [ URM Maintainers ]
+  Update version to  v0.5.1
 
  -- Lukas Märdian <lukas.maerdian@oss.qualcomm.com>  Wed, 14 Oct 2026 17:54:16 +0000
 
@@ -24,4 +25,3 @@ userspace-resource-manager (0.4.3-0) resolute; urgency=medium
   * Reseed qcom/ubuntu/resolute from qli-staging/debian/trixie baseline.
 
  -- GitHub Service Bot <githubservice@qti.qualcomm.com>  Wed, 29 Jul 2026 17:35:52 +0000
- 
