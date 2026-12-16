@@ -49,11 +49,19 @@ jobs:
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
           echo "Existing branches: $matrix"
 
+          # Nothing to build is a pass, so say why, or a green run reads as a
+          # run that built something.
+          if [ "$matrix" = "[]" ]; then
+            echo "::notice title=No packaging branches::Nothing to build: none of $(echo "$candidates" | jq -r 'join(", ")') exist in this repository."
+          fi
+
   # For scheduled runs, call the workflow once per existing branch
   debusine-scheduled:
     name: Debusine (${{ matrix.target_branch }})
     needs: check-branches
-    if: ${{ vars.DEBUSINE_WORKFLOWS_DISABLED != 'true' }}
+    # An empty matrix is a workflow error, and a repository with no packaging
+    # branches resolves to one.
+    if: ${{ vars.DEBUSINE_WORKFLOWS_DISABLED != 'true' && needs.check-branches.outputs.matrix != '[]' }}
     strategy:
       fail-fast: false
       matrix:
